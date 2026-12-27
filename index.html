@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src https://generativelanguage.googleapis.com; img-src 'self' data: blob:; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin">
+  <link rel="icon" href="data:,">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Creator Studio</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080a0e">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,textarea,select,input{font:inherit}button{cursor:pointer}[hidden]{display:none!important}.app{max-width:1320px;margin:auto;padding:24px 25px 36px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:850;letter-spacing:-.03em}.mark{display:grid;place-items:center;width:34px;height:34px;color:#fff;background:var(--accent);border-radius:11px;font-size:17px}.local{padding:6px 10px;border-radius:99px;background:#e8eee5;color:#4e694f;font-size:11px;font-weight:800;letter-spacing:.04em}
+    .intro{margin-bottom:18px}.intro h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.055em;line-height:1.06;margin:0}.intro p{margin:8px 0 0;color:var(--sub);max-width:760px}
+    .grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(330px,.86fr);gap:17px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 10px 30px #2925180a}.canvas-head{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-bottom:1px solid var(--line)}.canvas-head b{font-size:13px}.canvas-head span{color:var(--sub);font-size:11px}.stage{position:relative;background:#e8e6df}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#dadbd2}.overlay{position:absolute;inset:auto 0 0;padding:18px 23px 20px;background:linear-gradient(transparent,#151914b8);color:#fff;pointer-events:none}.overlay .chapter{font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.8}.overlay strong{display:block;max-width:85%;margin-top:3px;font-size:clamp(16px,2.5vw,26px);line-height:1.14;letter-spacing:-.03em;text-shadow:0 1px 8px #0005}.overlay .narration{max-width:85%;margin-top:6px;font-size:12px;opacity:.9}.timeline{display:flex;gap:5px;padding:12px 14px;border-top:1px solid var(--line)}.segment{height:6px;flex:1;border-radius:99px;background:#e8e6df}.segment.active{background:var(--accent)}.shotline{display:flex;gap:7px;padding:0 14px 14px;overflow:auto}.shot{min-width:0;flex:1;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}.shot b{display:block;font-size:10px;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em}.shot span{display:block;overflow:hidden;margin-top:3px;color:var(--sub);font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+    .panel{padding:16px}.panel h2{margin:0 0 12px;font-size:15px;letter-spacing:-.02em}.field{margin-bottom:13px}.label{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:11px;font-weight:800}.label small{color:var(--sub);font-weight:500}.field textarea,.field select,.field input[type=text],.field input[type=password]{display:block;width:100%;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);padding:9px 10px}.field textarea{min-height:84px;resize:vertical;line-height:1.5}.field select{height:37px}.field input[type=range]{width:100%;accent-color:var(--accent)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.subtools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0}.mutebtn{border:1px solid var(--line);border-radius:8px;background:white;padding:6px 9px;color:var(--ink);font-size:11px;font-weight:750}.helper{color:var(--sub);font-size:10px}.divider{height:1px;background:var(--line);margin:14px 0}.pillrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.pillrow span{font-size:11px;font-weight:800}.pillrow small{color:var(--sub);font-size:10px}.primary{width:100%;height:42px;border:0;border-radius:9px;background:var(--accent);color:white;font-weight:850}.primary:hover{background:#b85e49}.secondary{width:100%;height:36px;margin-top:8px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-weight:750}.status{min-height:28px;margin:10px 0 0;color:var(--sub);font-size:11px}.status.error{color:#a43f30}.status.ok{color:#47694b}.note{margin-top:12px;padding:10px 11px;border-radius:9px;background:#f6f3ec;color:var(--sub);font-size:10px;line-height:1.5}.rules{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-top:16px;padding:15px 18px}.rules b{display:block;margin-bottom:4px;font-size:12px}.rules p{margin:0;color:var(--sub);font-size:11px}.formula{padding:10px 12px;border-radius:9px;background:var(--soft);color:#774a3d;font:600 11px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}.formula span{display:block}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d79b8c;outline-offset:2px}
+    .mode-switch{display:inline-flex;gap:5px;margin:0 0 16px;padding:4px;border:1px solid var(--line);border-radius:11px;background:#eeece5}.mode-switch button{border:0;border-radius:8px;padding:9px 15px;background:transparent;color:var(--sub);font-size:12px;font-weight:800}.mode-switch button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px #29251812}
+    .voiceover-workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.75fr);gap:17px;align-items:start}.voiceover-editor,.voiceover-controls{padding:18px}.voiceover-editor h2,.voiceover-controls h2{margin:0 0 5px;font-size:17px}.voiceover-editor>p,.voiceover-controls>p{margin:0 0 15px;color:var(--sub);font-size:11px}.voiceover-editor textarea{width:100%;min-height:360px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);line-height:1.65;font:inherit}.voiceover-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}.voiceover-tools>span{color:var(--sub);font-size:10px}.voiceover-status{min-height:30px;margin:11px 0 0;color:var(--sub);font-size:11px}.voiceover-status.error{color:#a43f30}.voiceover-status.ok{color:#47694b}.voiceover-output{margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}.voiceover-output audio{display:block;width:100%;margin:8px 0}.voiceover-output a{display:inline-block;color:var(--accent2);font-size:12px;font-weight:800}.voiceover-controls .primary{margin-top:8px}
+    .gemini-settings{margin:0 0 16px;padding:12px 15px}.gemini-settings summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;font-size:12px;font-weight:850;list-style:none}.gemini-settings summary::-webkit-details-marker{display:none}.gemini-settings summary:after{content:'＋';color:var(--accent);font-size:17px}.gemini-settings[open] summary:after{content:'−'}.gemini-settings p{margin:10px 0;color:var(--sub);font-size:11px}.gemini-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}.gemini-controls input{min-width:0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:8px 10px}.gemini-state{display:block;margin-top:7px;color:var(--sub);font-size:10px}.gemini-state.error{color:#a43f30}.gemini-state.ok{color:#47694b}.gemini-help{margin:8px 0 0!important;font-size:10px!important}.gemini-assist{margin:8px 0 4px}.gemini-voice-help{display:block;margin-top:4px;color:var(--sub);font-size:10px}
+    .image-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);gap:17px;align-items:start}.image-preview-card,.image-editor{padding:15px}.image-preview-card h2,.image-editor h2{margin:0 0 12px;font-size:15px}.image-stage{overflow:hidden;border-radius:11px;background:#172522}.image-stage canvas{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#172522}.image-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.image-options label,.image-scene label{display:grid;gap:5px;color:var(--sub);font-size:10px;font-weight:800}.image-options select,.image-scene input{width:100%;height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:7px 9px}.upload-box{display:grid;gap:5px;padding:15px;border:1px dashed #c8c2b2;border-radius:11px;background:#faf9f5;transition:background .15s,border-color .15s}.upload-box.dragover{background:#f5e7df;border-color:var(--accent)}.upload-box label{font-size:12px;font-weight:800}.upload-box small{color:var(--sub);font-size:10px}.upload-box input{width:100%;margin-top:4px;font-size:11px}.image-scenes{display:grid;gap:9px;margin-top:12px;max-height:650px;overflow:auto}.image-scene{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff}.image-scene img{width:92px;height:92px;object-fit:cover;border-radius:7px;background:#eeece5}.image-scene-fields{display:grid;gap:7px;min-width:0}.image-scene-top{display:flex;align-items:center;justify-content:space-between;gap:6px}.image-scene-top strong{overflow:hidden;font-size:10px;text-overflow:ellipsis;white-space:nowrap}.image-scene-actions{display:flex;gap:4px}.image-scene-actions button{border:1px solid var(--line);border-radius:6px;background:#fff;padding:3px 7px;font-size:10px}.image-scene-actions button:disabled{cursor:default;opacity:.4}.image-scene-settings{display:grid;grid-template-columns:100px minmax(0,1fr);gap:8px}.image-scene .caption-input{min-width:0}.image-empty{padding:18px;border-radius:9px;background:#f7f5ef;color:var(--sub);font-size:11px;text-align:center}.image-actions{display:flex;gap:8px;margin-top:12px}.image-actions .primary{flex:1}.image-total{align-self:center;color:var(--sub);font-size:10px;white-space:nowrap}.image-status{min-height:28px;margin:10px 0 0;color:var(--sub);font-size:11px}.image-status.error{color:#a43f30}.image-status.ok{color:#47694b}.image-divider{height:1px;margin:16px 0;background:var(--line)}.image-editor .field{margin:10px 0}.image-editor .field textarea{display:block;width:100%;min-height:84px;border:1px solid var(--line);border-radius:9px;padding:9px 10px;resize:vertical}.image-voice-title{margin:15px 0 8px;font-size:14px}
+    .shot-art{display:block;width:100%;height:82px;margin-bottom:8px;overflow:hidden;border-radius:6px;background:#ddd}
+    .results{margin:18px 0;padding:16px}.results-head,.history-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.results h2,.history h2{margin:0;font-size:16px}.job-state{padding:5px 9px;border-radius:99px;background:#f1eee5;color:var(--sub);font-size:10px;font-weight:850;text-transform:uppercase}.job-state[data-status="processing"]{background:#fff1d8;color:#8a6120}.job-state[data-status="succeeded"]{background:#e8eee5;color:#466549}.job-state[data-status="failed"]{background:#fbe9e6;color:#a43f30}.job-progress{width:100%;height:7px;margin:14px 0 8px;accent-color:var(--accent)}.job-message,.job-error{margin:0;color:var(--sub);font-size:12px}.job-error{color:#a43f30}.result-player{display:block;width:100%;max-height:520px;margin-top:14px;border-radius:10px;background:#111}.result-actions{display:flex;gap:8px;margin-top:10px}.result-actions a{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:white;text-decoration:none;font-size:12px;font-weight:800}.history{margin-top:20px;padding:16px}.history-head{margin-bottom:12px}.history-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:9px}.history-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;border:1px solid var(--line);border-radius:10px;background:white}.history-open{display:flex;align-items:center;gap:9px;min-width:0;padding:0;border:0;background:none;text-align:left}.history-thumb{display:grid;place-items:center;flex:0 0 44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#173a35,#c86e58);color:white;font-size:20px}.history-thumb.image{background:linear-gradient(135deg,#293849,#769ab3)}.history-details{display:grid;min-width:0;gap:3px}.history-details strong,.history-details small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.history-details strong{font-size:11px}.history-details small{color:var(--sub);font-size:9px}.history-download{color:var(--accent2);font-size:10px;font-weight:800;text-decoration:none;white-space:nowrap}.history-message{margin:0;color:var(--sub);font-size:11px}
+    #sceneTitle{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+    @media(max-width:900px){.grid,.image-layout,.voiceover-workspace{grid-template-columns:1fr}.panel{display:grid;grid-template-columns:1fr 1fr;column-gap:17px}.panel h2,.divider,.voice-title,.voice-foot,.primary,.secondary,.status,.note{grid-column:1/-1}.voice-title{margin-top:0}.rules{grid-template-columns:1fr}.formula{width:100%}}
+    @media(max-width:570px){.app{padding:18px 12px 28px}.panel{display:block}.row{gap:8px}.overlay{padding:12px 14px 15px}.overlay .narration{max-width:100%}.shotline{flex-direction:column}.shot{flex:auto}.gemini-settings summary{align-items:flex-start;flex-direction:column}.gemini-controls{grid-template-columns:1fr 1fr}.gemini-controls input{grid-column:1/-1}.mode-switch{display:flex;width:100%}.mode-switch button{flex:1;padding:9px 6px;font-size:10px}.voiceover-editor textarea{min-height:260px}}
+
+/* Studio palette */
+:root{color-scheme:dark;--ink:#c7c9ce;--paper:#080a0e;--card:#11151c;--sub:#999faa;--accent:#b29a76;--accent2:var(--accent);--line:#292f39;--soft:#1b2029;--edge:#586170;--ease:cubic-bezier(.2,.75,.25,1)}
+body{font:16px/1.4 DM,sans-serif;min-height:100vh;background:radial-gradient(ellipse 75% 440px at 76% 0,#151c29,transparent),var(--paper)}
+.app{max-width:1336px;padding:0 clamp(16px,3vw,44px) 32px}
+header{display:grid;grid-template-columns:1fr auto 1fr;min-height:72px;margin:0;border-bottom:1px solid var(--line)}
+.brand{font:400 19px Lora,Georgia,serif;letter-spacing:-.025em;white-space:nowrap}
+.mark,.local{padding:0;background:none;color:var(--accent)}
+.mark{width:32px;height:37px;flex:none}
+.local{justify-self:end;color:var(--sub);font:12px Mono,monospace}
+.mode-switch{position:relative;overflow:clip;overflow-clip-margin:5px;display:flex;gap:clamp(16px,3vw,44px);margin:0;padding:0;background:none;border:none}
+.mode-switch button,.mode-switch button[aria-pressed=true]{background:none;box-shadow:none;padding:18px 0;font:700 16px DM,"Segoe UI",sans-serif}
+.mode-switch::after{content:"";position:absolute;left:0;bottom:0;height:2px;border-radius:3px;width:var(--width);transform:translateX(var(--left));background:var(--accent);transition:transform 380ms var(--ease),width 380ms var(--ease)}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;margin:0}
+.intro h1{font:400 40px/1.2 Lora,Georgia,serif;letter-spacing:-.02em}
+.intro p{margin-top:4px;color:var(--sub)}
+#waveform{width:44%;height:auto;max-height:88px;fill:none;stroke:var(--accent);stroke-width:.85;opacity:.63}
+#waveform path{transform-origin:50% 50%;animation:resonate 6.4s ease-in-out infinite}
+#waveform path:nth-child(3n){stroke:#7088ac}
+@keyframes resonate{
+  0%,100%{transform:scaleY(.55);opacity:.42}
+  50%{transform:scaleY(1.16);opacity:1}
+}
+.card{background:linear-gradient(130deg,#161b24,var(--card) 55%);box-shadow:0 14px 36px #0002,inset 0 1px #ffffff04;border-radius:10px;min-width:0}
+.gemini-settings{padding:0 16px;border-radius:8px;margin-bottom:18px}
+.gemini-settings summary{min-height:48px;flex-direction:row;justify-content:start;align-items:center;gap:clamp(12px,2.5vw,34px);font:700 16px DM,"Segoe UI",sans-serif;padding:7px 0}
+.gemini-settings summary::after{margin-left:auto;font:24px Mono}
+.gemini-settings[data-closing=yes] summary::after{content:"+"}
+.gemini-settings p,.gemini-state,.helper,.gemini-voice-help,.note,.status,.image-status,.voiceover-tools>span,.image-empty,.upload-box small,.history-message,.job-message,.job-error{font:14px/1.4 DM,"Segoe UI",sans-serif;color:var(--sub)}
+.gemini-state{margin:10px 0 16px}
+.voiceover-workspace{grid-template-columns:minmax(0,2fr) minmax(350px,1fr);align-items:stretch;gap:18px}
+.voiceover-editor,.voiceover-controls,.panel,.image-editor,.image-preview-card{padding:clamp(18px,2vw,24px)}
+.voiceover-editor,.voiceover-controls{display:flex;flex-direction:column;gap:16px}
+.voiceover-controls h2,.voiceover-editor>.label,.panel h2,.image-editor h2,.image-preview-card h2{font:700 19px DM,"Segoe UI",sans-serif;margin:0;letter-spacing:0}
+.panel h2,.image-editor h2,.image-preview-card h2{margin-bottom:16px}
+.label,.image-options label,.image-scene label{font:700 16px DM,"Segoe UI",sans-serif;color:var(--ink);align-items:center;flex-wrap:wrap;margin-bottom:9px}
+#voiceoverCounts,#promptCount,.label output{font:13px Mono,monospace;color:var(--sub)}
+.label output{font-size:16px;color:var(--accent)}
+.field textarea,.field select,.gemini-controls input,.voiceover-editor textarea,.image-options select,.image-scene input,.image-editor .field textarea{min-width:0;background:#0d1016;border:1px solid var(--edge);border-radius:8px;color:var(--ink);height:auto;padding:12px;font:16px DM,"Segoe UI",sans-serif}
+.field select,.image-options select{min-height:48px;white-space:normal}
+.voiceover-editor textarea{flex:1 0 auto;height:clamp(215px,35vh,355px);min-height:150px;padding:18px;font:18px/29px Inter,sans-serif}
+textarea::placeholder,input::placeholder{color:var(--sub)}
+.voiceover-tools{margin:0;flex-wrap:wrap}
+.voiceover-tools>div{display:flex;gap:8px;flex-wrap:wrap}
+.voiceover-tools>span{min-height:0;margin:0;overflow-wrap:anywhere}
+.voiceover-controls .field{margin:0}
+.voiceover-controls .field+.field{margin:auto 0 4px}
+.gemini-voice-help{margin-top:9px}
+.note,.formula{margin:0;border:0;background:none;color:var(--sub);padding:0}
+.mutebtn,.secondary,.image-scene-actions button,input::file-selector-button{background:var(--soft);color:var(--ink);border:1px solid var(--edge);border-radius:8px;padding:10px 16px;height:auto;font:700 15px DM,"Segoe UI",sans-serif}
+#clearVoiceoverText{background:none;border-color:transparent;color:var(--sub)}
+.primary,.voiceover-controls .primary,.result-actions a{background:var(--accent);color:#161719;border-radius:8px;font:700 17px DM,"Segoe UI",sans-serif;min-height:52px;height:auto;margin:0;transition:background 110ms ease}
+.primary:hover{background:#c0a77e;transform:translateY(-2px);box-shadow:0 6px 18px #0004}
+.primary:active{background:#a58b63;transform:translateY(0)}
+#generateVoiceover::before{content:"";display:inline-block;vertical-align:middle;margin-right:9px;width:22px;height:22px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22' stroke='%23d3bc99' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 9v4M6 5v12M10 2v18M14 7v8M18 4v14M21 10v2'/%3E%3C/svg%3E")}
+button:disabled{opacity:.6;cursor:default}
+.field input[type=range]{appearance:none;height:34px;margin:0;cursor:pointer;background:repeating-linear-gradient(90deg,var(--edge) 0 1px,transparent 1px 9px) center bottom/100% 6px no-repeat}
+input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--accent) var(--fill),var(--edge) var(--fill));height:5px;border-radius:4px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--paper);border:7px solid var(--accent);margin-top:-6.5px}
+.app :focus-visible{outline:2px solid #92b3d7;outline-offset:3px}
+.app summary:focus-visible{outline-offset:-2px}
+.image-scene,.upload-box,.image-empty,.history-item,.shot,.job-state,.history-thumb,.history-thumb.image{background:var(--paper);color:var(--ink)}
+.upload-box.dragover{background:var(--soft);border-color:var(--accent)}
+.history-open{color:var(--ink)}
+.history-thumb,.history-thumb.image{color:var(--accent)}
+.segment:not(.active){background:var(--line)}
+.app .error,.job-error{color:#ffad98}
+.app .ok{color:#abdbbc}
+.field,.row>*,.image-options>*,.image-scene-settings>*,.upload-box,.image-scene,.image-scene-top,.image-actions{min-width:0}
+.row,.image-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+.subtools,.image-actions{flex-wrap:wrap}
+@media(max-width:1100px){
+ .mode-switch button,.mode-switch button[aria-pressed=true]{font-size:14px}
+ .brand{font-size:16px}.local{font-size:10px}
+ .voiceover-workspace{grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr)}
+}
+@media(max-width:959px){
+ .voiceover-workspace,.image-layout,.grid{grid-template-columns:minmax(0,1fr)}
+ .panel{display:block}.local span{display:none}
+ header{grid-template-columns:auto 1fr auto;gap:18px}
+ .mode-switch{justify-self:center}
+}
+@media(max-width:740px){
+ header{grid-template-columns:1fr auto;gap:0;padding-top:10px}
+ .mode-switch{grid-row:2;grid-column:1/-1;justify-content:space-between;width:100%;gap:6px}
+ .mode-switch button,.mode-switch button[aria-pressed=true]{flex:none;font-size:clamp(11px,3.4vw,15px);padding:12px 0}
+ .intro{padding:12px 0}.intro h1{font-size:30px}
+ #waveform,.intro p{display:none}
+ .gemini-settings{padding:0 10px;margin-bottom:12px}
+ .gemini-settings summary{display:grid;grid-template-columns:1fr auto;gap:2px}
+ .gemini-settings summary::after{grid-column:2;grid-row:1/3}
+ .voiceover-editor,.voiceover-controls,.image-editor,.panel,.image-preview-card{padding:14px;gap:12px}
+ .voiceover-workspace{gap:12px}
+ .voiceover-editor textarea{height:150px;font-size:16px;line-height:1.6;padding:12px}
+ .voiceover-editor>.label{gap:5px;font-size:16px}
+ #voiceoverCounts{font-size:11px}
+ .mutebtn,.image-scene-actions button{padding:9px;font-size:14px}
+ .voiceover-tools>span,.helper,.note,.gemini-voice-help{font-size:13px}
+ .image-scene,.image-scene-settings,.image-options,.row{grid-template-columns:minmax(0,1fr)}
+ .image-scene-actions button{padding:5px}
+ .history-grid{grid-template-columns:minmax(0,1fr)}
+ .rules{display:block}.formula{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){.app *,.mode-switch::after{transition:none!important}}
+.voice-name{position:relative;display:flex;align-items:center;min-height:50px;background:#0d1016;border:1px solid var(--edge);border-radius:8px;padding:9px 36px 9px 12px;overflow-wrap:anywhere}
+.voice-name::after{content:"";position:absolute;right:16px;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+.voice-name #voiceoverVoice{position:absolute;inset:0;z-index:1;opacity:0;height:100%;cursor:pointer}
+.voice-name:has(:focus-visible){outline:2px solid #92b3d7;outline-offset:3px}
+.voice-name:has(:disabled){opacity:.65}
+.voiceover-editor .voiceover-tools .voiceover-status{margin:0}
+.voiceover-controls .note{margin:0}
+.voiceover-controls .field{min-width:0}
+.app .voiceover-editor,.app .voiceover-controls{min-width:0}
+.app .voiceover-editor textarea{width:100%}
+.app .voiceover-editor>label{margin:0}
+.app .voiceover-editor textarea:disabled{opacity:.75}
+.app .image-status.error{color:#ffad98}
+.app .image-status.ok{color:#abdbbc}
+.app .voiceover-output a{color:var(--accent)}
+.app .mode-switch button[aria-pressed=true]{color:var(--ink)}
+.app .voiceover-controls .primary{margin:0}
+
+.audio-only #generationResult{display:none}
+@media(max-width:959px){.app .mode-switch{gap:16px}}
+@media(max-width:740px){.app .mode-switch{gap:5px}}
+
+.app :is(.field textarea,.field select,.gemini-controls input,.voiceover-editor textarea,.image-options select,.image-scene input,.voice-name){background:#0a0d12;border-color:#515b6b}
+.app :is(.voiceover-controls h2,.panel h2,.image-editor h2,.image-preview-card h2){font:400 21px Lora,Georgia,serif}
+.app :is(.voiceover-controls h2,.panel h2)::after{content:"";display:block;margin-top:10px;width:36px;height:1px;background:var(--accent)}
+.app :is(button,a,textarea,select,.voice-name,.card,input:not([type=range])){transition:background-color .23s,color .23s,border-color .23s,box-shadow .25s,transform .25s var(--ease)}
+.app .card:focus-within{border-color:#665a49}
+.app :is(.secondary,.mutebtn,.image-scene-actions button):hover{background:#242d3a;border-color:var(--accent)}
+.app .mode-switch button:hover,.app #clearVoiceoverText:hover{color:var(--accent)}
+.app :is(.voice-name,select,textarea):hover{border-color:#78869b}
+.app :is(.voice-name,select,textarea):focus-within{border-color:var(--accent)}
+.app .primary:disabled{transform:none;box-shadow:none}
+@keyframes enter-desk{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  #textMode .grid>.card,#voiceoverMode>.card,#imageMode>.card,.voiceover-output,.results,.image-scene{animation:enter-desk .42s var(--ease) backwards}
+  #textMode .panel,.voiceover-controls,.image-editor{animation-delay:65ms}
+}
+@media(max-width:740px){
+  #waveform{display:block;width:30%;min-width:0}
+  .intro h1{font-size:clamp(22px,6.5vw,30px)}
+  .voiceover-output audio{min-width:0;max-width:100%}
+  .brand .mark{width:25px;height:29px}
+}
+@media(prefers-reduced-motion:reduce){
+  #waveform path{animation:none}
+  .app *,.app .mode-switch::after{transition:none!important}
+  .app .primary:hover{transform:none}
+}
+
+.app :is(.primary,.result-actions a){background:#302a23;color:#d3bc99;border:1px solid #846f52}
+.app :is(.primary,.result-actions a):hover{background:#403629;box-shadow:0 4px 18px #0004}
+.app .primary:active{background:#241f1b}
+.app .job-state[data-status]{background:#202630;color:#b1bfd1}
+.app .job-state[data-status="failed"]{color:#e7a29b}
+.app .job-state[data-status="succeeded"]{color:#97c3ad}
+.app .image-stage,.app .stage{background:var(--paper)}
+.app .upload-box{border-color:var(--edge)}
+    .history-item{flex-wrap:wrap;gap:10px}
+    .history-open{flex:1 1 100%}
+    .history-open .history-details{flex:1}
+    .history-download{font-size:14px}
+    .history-item .mutebtn{padding:5px 10px;font-size:13px}
+    .gemini-controls input{font-size:16px}
+    .voiceover-status{overflow-wrap:anywhere}
+  </style>
+  <link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 42 46" aria-hidden="true" fill="none" stroke="currentColor">
+          <path d="M2 42V20a19 19 0 0 1 38 0v22H2Z M6 38V20a15 15 0 0 1 30 0v18Z" stroke-width="1.25"/>
+          <path d="M11 15h7m-3.5 0v17H26l1-4" stroke-width="2"/>
+          <path d="M30 16c-1-5-10-5-10 3s9 8 11 3" stroke-width="2"/>
+        </svg>
+        Local Creator Studio
+      </div>
+      <nav class="mode-switch" aria-label="Creation mode"><button id="textModeButton" type="button" aria-pressed="true">Text to Video</button><button id="imageModeButton" type="button" aria-pressed="false">Image to Video</button><button id="voiceoverModeButton" type="button" aria-pressed="false">Voiceover Only</button></nav>
+      <span class="local">WEB<span> &nbsp;/&nbsp; GEMINI OPTIONAL</span></span>
+    </header>
+    <section class="intro">
+      <div><h1>Text to Video</h1><p>Turn a prompt into a narrated motion graphic.</p></div>
+      <svg fill="none" width="540" height="88" id="waveform" viewBox="0 0 540 88" aria-hidden="true"></svg>
+    </section>
+    <details class="card gemini-settings" id="geminiSettings">
+      <summary><span>Gemini add-ons</span><span class="helper"><span id="keySummary">Add your own API key</span></span></summary>
+      <p>Use your own <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Gemini API key</a>. This page keeps it in memory until you refresh, leave or select Forget. Your browser sends the key and selected text directly to Google. Image drafting sends filenames and captions only. Your Google quota and charges apply.</p>
+      <div class="gemini-controls"><input aria-label="Gemini API key" id="geminiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste Gemini API key"><button id="saveGeminiKey" class="mutebtn" type="button">Use key</button><button id="forgetGeminiKey" class="mutebtn" type="button">Forget</button></div>
+      <span id="geminiState" class="gemini-state" aria-live="polite">Checking Gemini setup…</span>
+    </details>
+    <div id="textMode">
+    <div class="grid">
+      <section class="card" aria-label="Video preview">
+        <div class="canvas-head"><b>Video preview</b><span id="renderState">STORYBOARD READY</span></div>
+        <div class="stage"><canvas id="stage" width="960" height="540" aria-label="Prompt-based motion graphics preview"></canvas><div class="overlay"><div id="chapter" class="chapter">SCENE 1 · ESTABLISHING SHOT</div><strong id="sceneTitle">A quiet moment before the journey</strong><div id="caption" class="narration">Your narration will appear here.</div></div></div>
+        <div id="timeline" class="timeline" aria-label="Storyboard timeline"></div><div id="shotline" class="shotline"></div>
+      </section>
+
+      <section class="card panel" aria-labelledby="promptTitle">
+        <h2 id="promptTitle">1 · Describe the video</h2>
+        <div class="field">
+          <label class="label" for="prompt">Scene prompt <small>setting · subject · action · camera</small></label>
+          <textarea id="prompt" maxlength="16000">A tiny red fox explores a moonlit forest. Fireflies drift between tall pine trees as the camera slowly pushes in. Dreamy paper-cut illustration, deep blue night, warm golden lights.</textarea>
+          <div class="subtools"><button id="polish" class="mutebtn" type="button">Polish locally</button><span class="helper">Runs on this computer</span><span id="promptCount" class="helper">0 / 16,000</span></div>
+          <button id="geminiAssist" class="secondary gemini-assist" type="button">Draft scenes + voice-over with Gemini</button>
+        </div>
+        <div class="row">
+          <div class="field"><label class="label" for="style">Visual style</label><select id="style"><option value="cinematic">Cinematic</option><option value="paper">Paper cut</option><option value="anime">Anime inspired</option><option value="minimal">Minimal motion</option></select></div>
+          <div class="field"><label class="label" for="shots">Shot plan</label><select id="shots"><option value="1">Single shot</option><option value="3" selected>3 shot story</option><option value="4">4 shot story</option></select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label class="label" for="ratio">Aspect ratio</label><select id="ratio"><option value="16:9">16:9 landscape</option><option value="9:16">9:16 vertical</option><option value="1:1">1:1 square</option></select></div>
+          <div class="field"><label class="label" for="duration">Duration</label><select id="duration"><option value="6">6 seconds</option><option value="10" selected>10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="40">40 seconds</option><option value="45">45 seconds</option></select></div>
+        </div>
+        <div class="row"><div class="field"><label class="label" for="resolution">Resolution</label><select id="resolution"><option value="480">480p · quick</option><option value="720" selected>720p · balanced</option><option value="1080">1080p · full HD</option></select></div><div class="field"><label class="label" for="motion">Camera motion</label><select id="motion"><option value="push">Slow push in</option><option value="pull">Slow pull out</option><option value="pan-left">Pan left</option><option value="pan-right">Pan right</option><option value="drift">Gentle drift</option></select></div></div>
+        <div class="field"><label class="label" for="fps">Frame rate</label><select id="fps"><option value="24" selected>24 fps · cinematic</option><option value="30">30 fps · smooth</option></select></div>
+        <div class="divider"></div>
+        <h2 class="voice-title">2 · Add voice-over</h2>
+        <div class="field"><label class="label" for="voiceScript">Narration script <small>optional · edit the words to speak</small></label><textarea id="voiceScript" placeholder="Optional narration. Leave blank to export without sound."></textarea><div class="subtools"><button id="draftVoice" class="mutebtn" type="button">Draft from prompt</button><span class="helper">Leave blank for silent video</span></div></div>
+        <div class="row voice-foot">
+          <div class="field"><label class="label" for="voice">Narration voice</label><select id="voice"><option>Loading voices…</option></select><span class="gemini-voice-help">Gemini narration uses your key.</span></div>
+          <div class="field"><label class="label" for="pace">Speaking pace <output id="paceOut">0</output></label><input id="pace" type="range" min="-3" max="4" step="1" value="0"></div>
+        </div>
+        <button id="generate" class="primary" type="button">Generate video</button>
+        <button id="previewVoice" class="secondary" type="button">Preview voice-over</button>
+        <div id="status" class="status" aria-live="polite">Ready to render. Keep this tab visible during recording.</div>
+        <div class="note">Motion graphics render in this browser. Add a Gemini key above for drafting or narration.</div>
+      </section>
+    </div>
+
+    <section class="card rules"><div><b>Prompt edit rule</b><p>Give each shot one visible action, add its direction and pace, choose a camera move that supports it, then name the details that should stay fixed. Revise one instruction at a time.</p></div><div class="formula"><span>scene + action + camera + style</span><span>voice script + Gemini voice + pace</span><span>→ storyboard + narrated WebM</span></div></section>
+    </div>
+    <section id="imageMode" class="image-layout" hidden aria-label="Image to Video editor">
+      <div class="card image-preview-card"><h2>Image video preview</h2><div class="image-stage"><canvas id="imageVideoCanvas" width="540" height="960" aria-label="Image video preview"></canvas></div><div class="image-options"><label for="imageAspect">Video format<select id="imageAspect"><option value="9:16">9:16 · vertical</option><option value="16:9">16:9 · landscape</option><option value="1:1">1:1 · square</option></select></label><label for="imageResolution">Resolution<select id="imageResolution"><option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option></select></label><label for="imageMotion">Camera motion<select id="imageMotion"><option value="prompt">Follow prompt</option><option value="push">Slow push in</option><option value="pull">Slow pull out</option><option value="pan-left">Pan left</option><option value="pan-right">Pan right</option><option value="drift">Gentle drift</option></select></label><div class="image-total" id="imageTotal">0 scenes · 0 seconds</div></div></div>
+      <div class="card image-editor"><h2>Build scenes from your images</h2><div class="field"><label class="label" for="imageMotionPrompt">Describe the motion <small>optional · runs locally</small></label><textarea id="imageMotionPrompt" placeholder="e.g., Slowly pan right and push in toward the subject."></textarea></div><div class="upload-box" id="imageDropZone"><label for="imageFiles">Add images in scene order</label><small>Drop images here or browse · JPG, PNG, WEBP · up to 10 MB each · up to 20 images</small><input id="imageFiles" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple></div><div id="imageError" class="image-status" aria-live="polite"></div><div id="imageScenes" class="image-scenes"><div class="image-empty">Choose one or more images to start your video.</div></div><div class="image-actions"><span id="imageSceneCount" class="image-total">0 / 20 images</span></div>
+        <button id="imageGeminiAssist" class="secondary gemini-assist" type="button">Draft image captions + voice-over with Gemini</button><span class="helper">Sends image filenames and captions to Google, not the uploaded image pixels.</span>
+        <div class="image-divider"></div><h2 class="image-voice-title">Add voice-over</h2><div class="field"><label class="label" for="imageVoiceScript">Narration script <small>optional · edit before export</small></label><textarea id="imageVoiceScript" maxlength="4000" placeholder="Enter narration here, or leave it blank for a silent video."></textarea><div class="subtools"><button id="imageDraftVoice" class="mutebtn" type="button">Draft locally from captions</button><span class="helper">Runs on this computer.</span></div></div><div class="row"><div class="field"><label class="label" for="imageVoice">Narration voice</label><select id="imageVoice"><option>Loading voices…</option></select><span class="gemini-voice-help">Gemini narration uses your key.</span></div><div class="field"><label class="label" for="imagePace">Speaking pace <output id="imagePaceOut">0</output></label><input id="imagePace" type="range" min="-3" max="4" step="1" value="0"></div></div><div class="image-actions"><button id="generateImageVideo" class="primary" type="button" disabled>Generate Video</button></div><button id="previewImageVoice" class="secondary" type="button">Preview voice-over</button><div id="imageRenderStatus" class="image-status" aria-live="polite">Add narration to include a voice track. Leave it blank for a silent video.</div></div>
+    </section>
+    <section id="voiceoverMode" class="voiceover-workspace" hidden aria-label="Voiceover studio">
+      <div class="card voiceover-editor"><label class="label" for="voiceoverText">Narration text <small id="voiceoverCounts">0 words · 0 characters</small></label><textarea id="voiceoverText" spellcheck="true" placeholder="Type or paste the narration you want spoken…"></textarea><div class="voiceover-tools"><div><button id="cleanVoiceoverText" class="mutebtn" type="button">Clean spacing</button> <button id="clearVoiceoverText" class="mutebtn" type="button">Clear text</button></div><span id="voiceoverStatus" class="voiceover-status" aria-live="polite">Enter narration to begin.</span></div><div id="voiceoverOutput" class="voiceover-output" hidden><b>Generated narration</b><audio id="voiceoverPlayer" controls></audio><a id="downloadVoiceover" href="#" download="narration.wav">Download WAV</a></div></div>
+      <div class="card voiceover-controls"><h2>Voice settings</h2><div class="field"><label class="label" for="voiceoverVoice">Narration voice</label><select id="voiceoverVoice"><option>Loading voices…</option></select><span class="gemini-voice-help">Gemini narration uses your key.</span></div><div class="field"><label class="label" for="voiceoverPace">Speaking pace <output id="voiceoverPaceOut">0</output></label><input id="voiceoverPace" type="range" min="-3" max="4" step="1" value="0"></div><button id="generateVoiceover" class="primary" type="button">Generate voice-over</button><div class="note">Long scripts render in sections and merge into one WAV. No video duration applies. Google API limits and billing apply to Gemini.</div></div>
+    </section>
+    <section id="generationResult" class="card results" hidden aria-live="polite">
+      <div class="results-head"><h2 id="resultTitle">Generated video</h2><span id="jobState" class="job-state" data-status="queued">Queued</span></div>
+      <progress id="jobProgress" class="job-progress" max="100" value="0" aria-valuenow="0"></progress>
+      <p id="jobMessage" class="job-message">Waiting for the local renderer.</p><p id="jobError" class="job-error"></p>
+      <video id="resultPlayer" class="result-player" controls playsinline hidden></video>
+      <div class="result-actions"><a id="downloadResult" href="#" download hidden>Download video</a></div>
+    </section>
+    <section class="card history" aria-labelledby="historyTitle"><div class="history-head"><h2 id="historyTitle">Videos on this browser</h2><button id="refreshHistory" class="mutebtn" type="button">Refresh</button></div><p id="historyMessage" class="history-message">Loading your videos…</p><div id="generationHistory" class="history-grid"></div></section>
+    <audio id="voiceAudio" hidden></audio>
+    <audio id="imageVoiceAudio" hidden></audio>
+  </main>
+
+  <script src="./interface.js"></script>
+  <script src="./gemini.js"></script>
+  <script src="./generation-jobs.js"></script>
+  <script src="./image-to-video.js"></script>
+  <script src="./voiceover-studio.js"></script>
+  <script src="./text-to-video.js"></script>
+</body>
+</html>

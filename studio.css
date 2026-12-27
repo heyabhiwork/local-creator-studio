@@ -1,0 +1,6 @@
+/* Optional local fonts. Layout and colors are embedded in index.html. */
+@font-face{font-family:DM;src:url(dm-sans.woff2)}
+@font-face{font-family:DM;src:url(bold.woff2);font-weight:700 900}
+@font-face{font-family:Lora;src:url(lora.woff2)}
+@font-face{font-family:Inter;src:url(inter.woff2)}
+@font-face{font-family:Mono;src:url(dm-mono.woff2)}
