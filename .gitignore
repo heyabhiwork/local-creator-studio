@@ -1,0 +1,17 @@
+/.studio-tools/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+*.sqlite*
+*.db
+# Separate experiments outside the studio
+/openart-capture-scenario.json
+/openart-mini.html
+/index.html
